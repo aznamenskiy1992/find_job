@@ -4,6 +4,22 @@ from unittest.mock import patch
 from main import select_action, options_for_getting_file_from_hh_or_file, main
 
 
+@patch("builtins.input")
+@pytest.mark.parametrize(
+    "input_values",
+    [
+        "1", "2", "3"
+    ]
+)
+def test_main_action_input_correct(mock_input, input_values):
+    """Тестирует кейс, когда цифра основного действия корректна"""
+    mock_input.return_value = input_values
+
+    result = select_action()
+
+    assert result == int(input_values)
+
+
 @pytest.mark.parametrize(
     "input_values, consol_message",
     [
