@@ -1,3 +1,22 @@
+from typing import Union
+
+
+def handling_incorrect_action_input(action: str) -> Union[str, int]:
+    """Проверяет корректность ответа на основные вопросы. В случае ошибки возвращает сообщение, как исправить"""
+
+    if action == "":
+        return "Цифра действия не введена. Попробуйте ещё раз."
+
+    elif action.isdigit() is False:
+        return "Цифра действия введена некорректно. Введите только цифру, без дополнительных символов."
+
+    elif int(action) not in [1, 2, 3]:
+        return "Цифра действия введена неверно. Введите цифру от 1 до 3."
+
+    else:
+        return int(action)
+
+
 def select_operation() -> int:
     """Выбор операции (получение из hh или файла, очистка файла)"""
 
