@@ -24,12 +24,16 @@ def test_select_operation(operation):
     [
         (
             ["", "1"],
-            "Цифра действия не введена. попробуйте ещё раз."
-        )
+            "Цифра действия не введена. Попробуйте ещё раз."
+        ),
+(
+            ["abc2", "2"],
+            "Цифра действия введена некорректно. Введите только цифру, без дополнительных символов."
+        ),
     ]
 )
 def test_not_selected_operation(input_value, error_message, capsys):
-    """Тестирует кейс, когда операция не введена"""
+    """Тестирует кейс, когда операции введены некорректно"""
     with patch("builtins.input", side_effect=input_value) as mock_input:
         result = select_operation()
 
