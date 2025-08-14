@@ -77,9 +77,22 @@ def input_search_word() -> Union[str, None]:
     return None
 
 
-def input_cnt_job() -> int:
+def input_cnt_job() -> Union[str, None]:
     """Кол-во вакансий"""
-    pass
+    while True:
+        main_action: str = input("""Показать все вакансии?
+Напишите цифру действия:
+1. Да, все
+2. Нет, укажу сколько показывать""")
+
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2])
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
+            continue
+
+        elif isinstance(main_action_int, int):
+            break
 
 
 def input_filter_words() -> str:

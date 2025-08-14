@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation, input_search_word
+from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -96,6 +96,21 @@ def test_not_input_search_word(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Поисковой запрос не введён. Попробуйте ещё раз."
+
+
+# Тестируем input_cnt_job()
+def test_incorrect_selected_cnt_job(capsys, error_message_for_main_action):
+    """Тестирует кейс, когда ответ на основной вопрос по кол-ву вакансий введён некорректно"""
+    input_values = ["", "1"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_cnt_job()
+
+    assert result is None
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
 
