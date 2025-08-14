@@ -19,13 +19,22 @@ def test_select_operation(operation):
     assert mock_input.call_count == 1
 
 
-def test_not_selected_operation(capsys):
+@pytest.mark.parametrize(
+    "input_value, error_message",
+    [
+        (
+            ["", "1"],
+            "Цифра действия не введена. попробуйте ещё раз."
+        )
+    ]
+)
+def test_not_selected_operation(input_value, error_message, capsys):
     """Тестирует кейс, когда операция не введена"""
-    with patch("builtins.input", side_effect=["", "1"]) as mock_input:
+    with patch("builtins.input", side_effect=input_value) as mock_input:
         result = select_operation()
 
-    assert result == 1
+    assert result == int(input_value[-1])
     assert mock_input.call_count == 2
 
     captured = capsys.readouterr()
-    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. попробуйте ещё раз."
+    assert captured.out.strip().split("\n")[0] == error_message
