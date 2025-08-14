@@ -125,7 +125,7 @@ def test_correct_input_cnt_job():
 
 
 def test_not_input_cnt_job(capsys):
-    """Тестирует кейс, когда ол-во вакансий не введёно"""
+    """Тестирует кейс, когда кол-во вакансий не введёно"""
     input_values = ["2", "", "25"]
 
     with patch("builtins.input", side_effect=input_values) as mock_input:
@@ -136,6 +136,20 @@ def test_not_input_cnt_job(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Кол-во вакансий не введёно. Попробуйте ещё раз."
+
+
+def test_incorrect_input_cnt_job(capsys):
+    """Тестирует кейс, когда кол-во вакансий не конвертируется в число"""
+    input_values = ["2", "abc25", "25"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_cnt_job()
+
+    assert result == int(input_values[-1])
+    assert mock_input.call_count == 3
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Кол-во вакансий введено некорректно. Введите только цифру, без дополнительных символов."
 
 
 

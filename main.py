@@ -102,6 +102,10 @@ def input_cnt_job() -> Union[int, None]:
                 print("Кол-во вакансий не введёно. Попробуйте ещё раз.")
                 continue
 
+            elif filter_value.isdigit() is False:
+                print("Кол-во вакансий введено некорректно. Введите только цифру, без дополнительных символов.")
+                continue
+
             else:
                 break
 
