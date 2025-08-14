@@ -61,10 +61,7 @@ def input_search_word() -> Union[str, None]:
         elif isinstance(main_action_int, int):
             break
 
-    if main_action_int == 1:
-        return None
-
-    else:
+    if main_action_int == 2:
         while True:
             filter_value: str = input("Введите поисковой запрос")
 
@@ -76,6 +73,8 @@ def input_search_word() -> Union[str, None]:
                 break
 
         return filter_value
+
+    return None
 
 
 def input_cnt_job() -> int:
