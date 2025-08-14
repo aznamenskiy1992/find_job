@@ -27,22 +27,16 @@ def select_operation() -> int:
 2. Получить вакансии из файла
 3. Очистить файл с вакансиями""")
 
-        if main_action == "":
-            print("Цифра действия не введена. Попробуйте ещё раз.")
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action)
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
             continue
 
-        elif main_action.isdigit() is False:
-            print("Цифра действия введена некорректно. Введите только цифру, без дополнительных символов.")
-            continue
-
-        elif int(main_action) not in [1, 2, 3]:
-            print("Цифра действия введена неверно. Введите цифру от 1 до 3.")
-            continue
-
-        else:
+        elif isinstance(main_action_int, int):
             break
 
-    return int(main_action)
+    return main_action_int
 
 
 def main_question_for_hh_and_file(operation: int) -> dict:

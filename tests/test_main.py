@@ -41,3 +41,19 @@ def test_correct_selected_operation(operation):
         result = handling_incorrect_action_input(operation)
 
     assert result == int(operation)
+
+
+# Тестируем select_operation()
+def test_incorrect_selected_main_operation(capsys):
+    """Тестирует кейс, когда основное действие введено некорректно"""
+    input_values = ["", "1"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = select_operation()
+
+    assert result == int(input_values[-1])
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. Попробуйте ещё раз."
+
