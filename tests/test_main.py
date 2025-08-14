@@ -44,7 +44,7 @@ def test_correct_selected_operation(operation):
 
 
 # Тестируем select_operation()
-def test_incorrect_selected_main_operation(capsys):
+def test_incorrect_selected_main_operation(capsys, error_message_for_main_action):
     """Тестирует кейс, когда основное действие введено некорректно"""
     input_values = ["", "1"]
 
@@ -55,11 +55,11 @@ def test_incorrect_selected_main_operation(capsys):
     assert mock_input.call_count == 2
 
     captured = capsys.readouterr()
-    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. Попробуйте ещё раз."
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
 # Тестируем input_search_word()
-def test_incorrect_selected_search_word(capsys):
+def test_incorrect_selected_search_word(capsys, error_message_for_main_action):
     """Тестирует кейс, когда ответ на основной вопрос по поисковому запросу введён некорректно"""
     input_values = ["", "1"]
 
@@ -70,7 +70,7 @@ def test_incorrect_selected_search_word(capsys):
     assert mock_input.call_count == 2
 
     captured = capsys.readouterr()
-    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. Попробуйте ещё раз."
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
 
