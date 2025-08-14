@@ -11,9 +11,15 @@ def select_operation() -> int:
         if main_action == "":
             print("Цифра действия не введена. Попробуйте ещё раз.")
             continue
+
         elif main_action.isdigit() is False:
             print("Цифра действия введена некорректно. Введите только цифру, без дополнительных символов.")
             continue
+
+        elif int(main_action) not in [1, 2, 3]:
+            print("Цифра действия введена неверно. Введите цифру от 1 до 3.")
+            continue
+
         else:
             break
 
