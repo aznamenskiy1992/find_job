@@ -17,3 +17,15 @@ def test_select_operation(operation):
 
     assert result == operation
     assert mock_input.call_count == 1
+
+
+def test_not_selected_operation(capsys):
+    """Тестирует кейс, когда операция не введена"""
+    with patch("builtins.input", side_effect=["", "1"]) as mock_input:
+        result = select_operation()
+
+    assert result == 1
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. попробуйте ещё раз."
