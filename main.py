@@ -44,9 +44,25 @@ def main_question_for_hh_and_file(operation: int) -> dict:
     pass
 
 
-def input_search_word() -> str:
+def input_search_word() -> Union[str, None]:
     """Поисковой запрос"""
-    pass
+    while True:
+        main_action: str = input("""Какие вакансии показать?
+Напишите цифру действия:
+1. Все
+2. Укажу поисковой запрос""")
+
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2])
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
+            continue
+
+        elif isinstance(main_action_int, int):
+            break
+
+    if main_action_int == 1:
+        return None
 
 
 def input_cnt_job() -> int:

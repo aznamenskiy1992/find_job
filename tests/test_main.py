@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation
+from main import handling_incorrect_action_input, select_operation, input_search_word
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -52,6 +52,21 @@ def test_incorrect_selected_main_operation(capsys):
         result = select_operation()
 
     assert result == int(input_values[-1])
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. Попробуйте ещё раз."
+
+
+# Тестируем input_search_word()
+def test_incorrect_selected_search_word(capsys):
+    """Тестирует кейс, когда ответ на основной вопрос по поисковому запросу введён некорректно"""
+    input_values = ["", "1"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_search_word()
+
+    assert result is None
     assert mock_input.call_count == 2
 
     captured = capsys.readouterr()
