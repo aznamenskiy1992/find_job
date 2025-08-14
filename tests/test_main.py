@@ -113,5 +113,16 @@ def test_incorrect_selected_cnt_job(capsys, error_message_for_main_action):
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
+def test_correct_input_cnt_job():
+    """Тестирует кейс, когда кол-во вакансий введёно корректно"""
+    input_values = ["2", "25"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_cnt_job()
+
+    assert result == int(input_values[-1])
+    assert mock_input.call_count == 2
+
+
 
 
