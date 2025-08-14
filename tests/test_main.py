@@ -35,10 +35,9 @@ def test_incorrect_selected_operation(input_value, error_message):
     "operation",
     ["1", "2", "3"]
 )
-def test_select_operation(operation):
+def test_correct_selected_operation(operation):
     """Тестирует успешный выбор операции"""
-    with patch("builtins.input", return_value=operation) as mock_input:
-        result = select_operation()
+    with patch("builtins.input", return_value=operation):
+        result = handling_incorrect_action_input(operation)
 
     assert result == int(operation)
-    assert mock_input.call_count == 1
