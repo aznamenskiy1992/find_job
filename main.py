@@ -1,7 +1,7 @@
 from typing import Union
 
 
-def handling_incorrect_action_input(action: str) -> Union[str, int]:
+def handling_incorrect_action_input(action: str, correct_answers: list[int]) -> Union[str, int]:
     """Проверяет корректность ответа на основные вопросы. В случае ошибки возвращает сообщение, как исправить"""
 
     if action == "":
@@ -10,8 +10,8 @@ def handling_incorrect_action_input(action: str) -> Union[str, int]:
     elif action.isdigit() is False:
         return "Цифра действия введена некорректно. Введите только цифру, без дополнительных символов."
 
-    elif int(action) not in [1, 2, 3]:
-        return "Цифра действия введена неверно. Введите цифру от 1 до 3."
+    elif int(action) not in correct_answers:
+        return f"Цифра действия введена неверно. Введите цифру от {min(correct_answers)} до {max(correct_answers)}."
 
     else:
         return int(action)
@@ -27,7 +27,7 @@ def select_operation() -> int:
 2. Получить вакансии из файла
 3. Очистить файл с вакансиями""")
 
-        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action)
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2, 3])
 
         if isinstance(main_action_int, str):
             print(main_action_int)

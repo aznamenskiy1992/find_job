@@ -26,7 +26,7 @@ from main import handling_incorrect_action_input, select_operation
 def test_incorrect_selected_operation(input_value, error_message):
     """Тестирует кейс, когда операции введены некорректно"""
     with patch("builtins.input", return_value=input_value):
-        result = handling_incorrect_action_input(input_value)
+        result = handling_incorrect_action_input(input_value, [1, 2, 3])
 
     assert result == error_message
 
@@ -38,7 +38,7 @@ def test_incorrect_selected_operation(input_value, error_message):
 def test_correct_selected_operation(operation):
     """Тестирует успешный выбор операции"""
     with patch("builtins.input", return_value=operation):
-        result = handling_incorrect_action_input(operation)
+        result = handling_incorrect_action_input(operation, [1, 2, 3])
 
     assert result == int(operation)
 
@@ -56,4 +56,7 @@ def test_incorrect_selected_main_operation(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Цифра действия не введена. Попробуйте ещё раз."
+
+
+
 
