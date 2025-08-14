@@ -64,6 +64,10 @@ def input_search_word() -> Union[str, None]:
     if main_action_int == 1:
         return None
 
+    else:
+        filter_value: str = input("Введите поисковой запрос")
+        return filter_value
+
 
 def input_cnt_job() -> int:
     """Кол-во вакансий"""

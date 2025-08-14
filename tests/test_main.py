@@ -73,5 +73,16 @@ def test_incorrect_selected_search_word(capsys, error_message_for_main_action):
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
+def test_correct_input_search_word():
+    """Тестирует кейс, когда поисковой запрос введён корректно"""
+    input_values = ["2", "поисковой запрос"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_search_word()
+
+    assert result == input_values[-1]
+    assert mock_input.call_count == 2
+
+
 
 
