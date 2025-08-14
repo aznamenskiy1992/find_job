@@ -65,7 +65,16 @@ def input_search_word() -> Union[str, None]:
         return None
 
     else:
-        filter_value: str = input("Введите поисковой запрос")
+        while True:
+            filter_value: str = input("Введите поисковой запрос")
+
+            if filter_value == "":
+                print("Поисковой запрос не введён. Попробуйте ещё раз.")
+                continue
+
+            else:
+                break
+
         return filter_value
 
 

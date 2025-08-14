@@ -84,5 +84,19 @@ def test_correct_input_search_word():
     assert mock_input.call_count == 2
 
 
+def test_not_input_search_word(capsys):
+    """Тестирует кейс, когда поисковой запрос не введён"""
+    input_values = ["2", "", "поисковой запрос"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_search_word()
+
+    assert result == input_values[-1]
+    assert mock_input.call_count == 3
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Поисковой запрос не введён. Попробуйте ещё раз."
+
+
 
 
