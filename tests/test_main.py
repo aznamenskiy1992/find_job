@@ -195,3 +195,15 @@ def test_incorrect_selected_money(capsys, error_message_for_main_action):
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
+
+def test_not_input_money(capsys):
+    """Тестирует кейс, когда деньги не введёны"""
+    input_values = ["1", "", "10000-100000"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_money()
+
+    assert mock_input.call_count == 3
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Заработанная плата не введёна. Попробуйте ещё раз."

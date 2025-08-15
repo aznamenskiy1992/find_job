@@ -164,6 +164,21 @@ def input_money() -> Union[dict, None]:
         elif isinstance(main_action_int, int):
             break
 
+    if main_action_int == 1:
+        while True:
+            filter_value: str = input("Укажите диапазон заработанной платы через тире, например 10000-150000")
+
+            if filter_value == "":
+                print("Заработанная плата не введёна. Попробуйте ещё раз.")
+                continue
+
+            else:
+                break
+
+        return filter_value
+
+    return None
+
 
 def main() -> None:
     """Функция для запуска программы"""
