@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words, input_money
+from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words, input_money, add_in_file
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -246,3 +246,17 @@ def test_cant_convert_int_money(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Заработанная плата введена некорректно. Введённое значение должно содержать только цифры и тире"
+
+
+# Тестируем add_in_file()
+def test_incorrect_add_in_file(capsys, error_message_for_main_action):
+    """Тестирует кейс, когда ответ на основной вопрос про запись в файл введён некорректно"""
+    input_values = ["", "1"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        add_in_file()
+
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action

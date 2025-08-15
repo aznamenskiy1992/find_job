@@ -192,6 +192,24 @@ def input_money() -> Union[dict, None]:
     return None
 
 
+def add_in_file() -> bool:
+    """Необходимость записи в файл"""
+    while True:
+        main_action: str = input("""Записать новые вакансии в файл?
+Напишите цифру действия:
+1. Да, записать
+2. Нет""")
+
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2])
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
+            continue
+
+        elif isinstance(main_action_int, int):
+            break
+
+
 def main() -> None:
     """Функция для запуска программы"""
     operation: int = select_operation()
