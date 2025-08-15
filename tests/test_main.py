@@ -196,6 +196,19 @@ def test_incorrect_selected_money(capsys, error_message_for_main_action):
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
+def test_correct_input_money():
+    """Тестирует кейс, когда деньги введены корректно"""
+    input_values = ["1", "10000-100000"]
+
+    with patch("builtins.input", side_effect=input_values):
+        result = input_money()
+
+    assert result == {
+        "min": int(input_values[-1].split("-")[0]),
+        "max": int(input_values[-1].split("-")[-1]),
+    }
+
+
 def test_not_input_money(capsys):
     """Тестирует кейс, когда деньги не введёны"""
     input_values = ["1", "", "10000-100000"]

@@ -183,7 +183,11 @@ def input_money() -> Union[dict, None]:
             else:
                 break
 
-        return filter_value
+        divide_money: list = filter_value.split("-")
+        return {
+            "min": int(divide_money[0]),
+            "max": int(divide_money[-1]),
+        }
 
     return None
 
