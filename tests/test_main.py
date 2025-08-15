@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words
+from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words, input_money
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -181,5 +181,17 @@ def test_not_input_filter_words(capsys):
     assert captured.out.strip().split("\n")[0] == "Минус слова не введёны. Попробуйте ещё раз."
 
 
+# Тестируем input_money()
+def test_incorrect_selected_money(capsys, error_message_for_main_action):
+    """Тестирует кейс, когда ответ на основной вопрос про деньги введён некорректно"""
+    input_values = ["", "2"]
 
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_money()
+
+    assert result is None
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 

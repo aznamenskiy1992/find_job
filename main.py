@@ -147,9 +147,22 @@ def input_filter_words() -> Union[str, None]:
     return None
 
 
-def input_money() -> list[int]:
+def input_money() -> Union[dict, None]:
     """Зарплата"""
-    pass
+    while True:
+        main_action: str = input("""Фильтровать вакансии по заработанной плате?
+Напишите цифру действия:
+1. Да, укажу диапазон зарплаты
+2. Нет, показать все""")
+
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2])
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
+            continue
+
+        elif isinstance(main_action_int, int):
+            break
 
 
 def main() -> None:
