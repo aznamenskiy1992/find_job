@@ -172,6 +172,10 @@ def input_money() -> Union[dict, None]:
                 print("Заработанная плата не введёна. Попробуйте ещё раз.")
                 continue
 
+            elif "-" not in filter_value:
+                print("Заработанная плата введена некорректно. Введите цифры через тире, без пробелов")
+                continue
+
             else:
                 break
 
