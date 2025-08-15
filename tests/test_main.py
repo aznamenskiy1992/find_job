@@ -249,6 +249,21 @@ def test_cant_convert_int_money(capsys):
 
 
 # Тестируем add_in_file()
+@pytest.mark.parametrize(
+    "input_value, expected_value",
+    [
+        ("1", True),
+        ("2", None)
+    ]
+)
+def test_correct_add_in_file(input_value, expected_value):
+    """Тестирует кейс, когда ответ на вопрос про запись в файл введён корректно"""
+    with patch("builtins.input", return_value=input_value):
+        result = add_in_file()
+
+    assert result == expected_value
+
+
 def test_incorrect_add_in_file(capsys, error_message_for_main_action):
     """Тестирует кейс, когда ответ на основной вопрос про запись в файл введён некорректно"""
     input_values = ["", "1"]

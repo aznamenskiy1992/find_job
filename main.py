@@ -192,7 +192,7 @@ def input_money() -> Union[dict, None]:
     return None
 
 
-def add_in_file() -> bool:
+def add_in_file() -> Union[bool, None]:
     """Необходимость записи в файл"""
     while True:
         main_action: str = input("""Записать новые вакансии в файл?
@@ -208,6 +208,11 @@ def add_in_file() -> bool:
 
         elif isinstance(main_action_int, int):
             break
+
+    if main_action_int == 1:
+        return True
+
+    return None
 
 
 def main() -> None:
