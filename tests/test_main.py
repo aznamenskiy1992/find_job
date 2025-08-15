@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job
+from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -150,6 +150,21 @@ def test_incorrect_input_cnt_job(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Кол-во вакансий введено некорректно. Введите только цифру, без дополнительных символов."
+
+
+# Тестируем input_filter_words()
+def test_incorrect_selected_filter_words(capsys, error_message_for_main_action):
+    """Тестирует кейс, когда ответ на основной вопрос по минус словам введён некорректно"""
+    input_values = ["", "2"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_filter_words()
+
+    assert result is None
+    assert mock_input.call_count == 2
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
 

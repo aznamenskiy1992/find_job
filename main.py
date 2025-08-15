@@ -114,9 +114,37 @@ def input_cnt_job() -> Union[int, None]:
     return None
 
 
-def input_filter_words() -> str:
+def input_filter_words() -> Union[str, None]:
     """Минус-слова"""
-    pass
+    while True:
+        main_action: str = input("""Фильтровать вакансии по минус словам?
+Напишите цифру действия:
+1. Да, укажу минус слова
+2. Нет""")
+
+        main_action_int: Union[str, int] = handling_incorrect_action_input(main_action, [1, 2])
+
+        if isinstance(main_action_int, str):
+            print(main_action_int)
+            continue
+
+        elif isinstance(main_action_int, int):
+            break
+
+    if main_action_int == 1:
+        while True:
+            filter_value: str = input("Укажите минус слова через запятую")
+
+            if filter_value == "":
+                print("Поисковой запрос не введён. Попробуйте ещё раз.")
+                continue
+
+            else:
+                break
+
+        return filter_value
+
+    return None
 
 
 def input_money() -> list[int]:
