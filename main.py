@@ -136,7 +136,7 @@ def input_filter_words() -> Union[str, None]:
             filter_value: str = input("Укажите минус слова через запятую")
 
             if filter_value == "":
-                print("Поисковой запрос не введён. Попробуйте ещё раз.")
+                print("Минус слова не введёны. Попробуйте ещё раз.")
                 continue
 
             else:

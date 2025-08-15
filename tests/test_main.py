@@ -167,5 +167,19 @@ def test_incorrect_selected_filter_words(capsys, error_message_for_main_action):
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
 
 
+def test_not_input_filter_words(capsys):
+    """Тестирует кейс, когда минус слова не введёны"""
+    input_values = ["1", "", "аналитик, ux"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = input_filter_words()
+
+    assert result == input_values[-1]
+    assert mock_input.call_count == 3
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Минус слова не введёны. Попробуйте ещё раз."
+
+
 
 
