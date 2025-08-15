@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import patch
 
-from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words, input_money, add_in_file
+from main import handling_incorrect_action_input, select_operation, input_search_word, input_cnt_job, input_filter_words, input_money, add_in_file, main_question_for_hh_and_file
 
 
 # Тестируем ф-цию handling_incorrect_action_input()
@@ -275,3 +275,74 @@ def test_incorrect_add_in_file(capsys, error_message_for_main_action):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == error_message_for_main_action
+
+
+# Тестируем main_question_for_hh_and_file()
+@pytest.mark.parametrize(
+    "main_action, input_values, expected_values, call_count",
+    [
+        # Ветка hh, без фильтров
+        (
+            1,
+            ["1", "1", "2", "2", "2"],
+            {
+                "Поисковой запрос": None,
+                "Кол-во вакансий": None,
+                "Минус слова": None,
+                "Мин з/п": None,
+                "Макс з/п": None,
+                "Запись в файл": None,
+            },
+            5
+        ),
+        # Ветка файл, без фильтров
+        (
+            2,
+            ["1", "1", "2", "2"],
+            {
+                "Поисковой запрос": None,
+                "Кол-во вакансий": None,
+                "Минус слова": None,
+                "Мин з/п": None,
+                "Макс з/п": None,
+                "Запись в файл": None,
+            },
+            4
+        ),
+        # Ветка hh, с фильтрами
+        (
+            1,
+            ["2", "аналитик", "2", "25", "1", "мебель, кровати", "1", "10000-250000", "1"],
+            {
+                "Поисковой запрос": "аналитик",
+                "Кол-во вакансий": 25,
+                "Минус слова": "мебель, кровати",
+                "Мин з/п": 10000,
+                "Макс з/п": 250000,
+                "Запись в файл": True,
+            },
+            9
+        ),
+        # Ветка файл, с фильтрами
+        (
+            2,
+            ["2", "аналитик", "2", "25", "1", "мебель, кровати", "1", "10000-250000"],
+            {
+                "Поисковой запрос": "аналитик",
+                "Кол-во вакансий": 25,
+                "Минус слова": "мебель, кровати",
+                "Мин з/п": 10000,
+                "Макс з/п": 250000,
+                "Запись в файл": None,
+            },
+            8
+        ),
+    ]
+)
+def test_correct_input_filters(main_action, input_values, expected_values, call_count):
+    """Тестирует кейс, когда ответы на вопросы введены корректно"""
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        result = main_question_for_hh_and_file(main_action)
+
+    assert result == expected_values
+    assert mock_input.call_count == call_count

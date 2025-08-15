@@ -41,7 +41,38 @@ def select_operation() -> int:
 
 def main_question_for_hh_and_file(operation: int) -> dict:
     """Основные вопросы по веткам hh и файла"""
-    pass
+    filters: dict = {
+        "Поисковой запрос": None,
+        "Кол-во вакансий": None,
+        "Минус слова": None,
+        "Мин з/п": None,
+        "Макс з/п": None,
+        "Запись в файл": None,
+    }
+
+    search_word: Union[str, None] = input_search_word()
+    if search_word is not None:
+        filters["Поисковой запрос"] = search_word
+
+    cnt_job: Union[int, None] = input_cnt_job()
+    if cnt_job is not None:
+        filters["Кол-во вакансий"] = cnt_job
+
+    filter_words: Union[str, None] = input_filter_words()
+    if filter_words is not None:
+        filters["Минус слова"] = filter_words
+
+    money: Union[dict, None] = input_money()
+    if money is not None:
+        filters["Мин з/п"] = money["min"]
+        filters["Макс з/п"] = money["max"]
+
+    if operation == 1:
+        file_write: Union[bool, None] = add_in_file()
+        if file_write is not None:
+            filters["Запись в файл"] = file_write
+
+    return filters
 
 
 def input_search_word() -> Union[str, None]:
