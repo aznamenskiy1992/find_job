@@ -220,3 +220,16 @@ def test_cant_get_min_max_money(capsys):
 
     captured = capsys.readouterr()
     assert captured.out.strip().split("\n")[0] == "Заработанная плата введена некорректно. Введите цифры через тире, без пробелов"
+
+
+def test_cant_convert_int_money(capsys):
+    """Тестирует кейс, когда деньги не конвертируются в int"""
+    input_values = ["1", "10000abs-sdsd100000", "10000-100000"]
+
+    with patch("builtins.input", side_effect=input_values) as mock_input:
+        input_money()
+
+    assert mock_input.call_count == 3
+
+    captured = capsys.readouterr()
+    assert captured.out.strip().split("\n")[0] == "Заработанная плата введена некорректно. Введённое значение должно содержать только цифры и тире"

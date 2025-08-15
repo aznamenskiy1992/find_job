@@ -176,6 +176,10 @@ def input_money() -> Union[dict, None]:
                 print("Заработанная плата введена некорректно. Введите цифры через тире, без пробелов")
                 continue
 
+            elif filter_value.split("-")[0].isdigit() is False or filter_value.split("-")[-1].isdigit() is False:
+                print("Заработанная плата введена некорректно. Введённое значение должно содержать только цифры и тире")
+                continue
+
             else:
                 break
 
