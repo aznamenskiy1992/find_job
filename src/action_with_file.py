@@ -1,3 +1,4 @@
+import json
 from abc import ABC, abstractmethod
 import os
 
@@ -21,10 +22,13 @@ class JSONFile(File):
 
     def __init__(self, filename):
         """Инициализация класса"""
-        self.filename = os.path.join("/data", filename)
+        self.filename = os.path.join(os.path.dirname(__file__), "..", "data", filename)
 
     def get_data_from_file(self):
-        pass
+        with open(self.filename, "r") as f:
+            data: dict = json.load(f)
+
+        return data
 
     def clear_file(self):
         pass
