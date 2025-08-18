@@ -33,5 +33,8 @@ class JSONFile(File):
     def clear_file(self):
         data = self.get_data_from_file()
 
-        with open(self.filename, "w") as f:
-            json.dump({}, f)
+        if data != {}:
+            with open(self.filename, "w") as f:
+                json.dump({}, f)
+
+        print("JSON файл очищен")
