@@ -1,0 +1,30 @@
+from abc import ABC, abstractmethod
+import os
+
+
+class File(ABC):
+    """Абстрактный класс для работы с файлами"""
+
+    @abstractmethod
+    def get_data_from_file(self):
+        """Получение данных из файла"""
+        pass
+
+    @abstractmethod
+    def clear_file(self):
+        """Очистка файла"""
+        pass
+
+
+class JSONFile(File):
+    """Класс для работы с JSON файлами"""
+
+    def __init__(self, filename):
+        """Инициализация класса"""
+        self.filename = os.path.join("/data", filename)
+
+    def get_data_from_file(self):
+        pass
+
+    def clear_file(self):
+        pass
