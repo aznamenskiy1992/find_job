@@ -19,8 +19,19 @@ def test_get_data_from_json(object_json_file, path_to_file):
     with open(path_to_file, "w") as f:
         json.dump(test_data, f)
 
-    assert len(object_json_file.get_data_from_file()) != 0
+    assert object_json_file.get_data_from_file() != {}
 
     with open(path_to_file, "w") as f:
-        pass
+        json.dump({}, f)
 
+
+def test_clear_json_file(object_json_file, path_to_file):
+    """Проверяет корректность очистки файла"""
+    test_data = {"test": "test"}
+
+    with open(path_to_file, "w") as f:
+        json.dump(test_data, f)
+
+    object_json_file.clear_file()
+
+    assert object_json_file.get_data_from_file() == {}

@@ -31,4 +31,7 @@ class JSONFile(File):
         return data
 
     def clear_file(self):
-        pass
+        data = self.get_data_from_file()
+
+        with open(self.filename, "w") as f:
+            json.dump({}, f)
