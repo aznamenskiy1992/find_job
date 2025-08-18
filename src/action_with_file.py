@@ -37,4 +37,6 @@ class JSONFile(File):
             with open(self.filename, "w") as f:
                 json.dump({}, f)
 
-        print("JSON файл очищен")
+            print("JSON файл очищен")
+
+        print("Файл пустой")
