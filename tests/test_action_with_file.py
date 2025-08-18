@@ -32,14 +32,15 @@ def test_clear_json_file(object_json_file, path_to_file):
     with open(path_to_file, "w") as f:
         json.dump(test_data, f)
 
-    object_json_file.clear_file()
+    result = object_json_file.clear_file()
+
+    assert result.strip() == "JSON файл очищен"
 
     assert object_json_file.get_data_from_file() == {}
 
 
-def test_try_clear_empty_file(object_json_file, capsys):
+def test_try_clear_empty_file(object_json_file):
     """Проверяет корректность попытки очистки пустого файла"""
-    object_json_file.clear_file()
+    result = object_json_file.clear_file()
 
-    captured = capsys.readouterr()
-    assert captured.out.strip() == "Файл пустой"
+    assert result.strip() == "Файл пустой"
